@@ -1,0 +1,16 @@
+# Exploratory diagnostic fixed before inspecting residual IC; not a new strategy.
+data_config: configs/research.yaml
+industry_snapshot: '2021-12-31'
+variants: [raw, size, industry, industry_size]
+regression: sklearn LinearRegression without intercept; full industry dummies, or explicit constant when industry absent
+size: log of positive signal-day turnover-derived float-cap proxy, standardized within each date
+eligibility: known current exposures and finite signal; never require a future label for projection
+factor_orientation: definitions as written, no development-test sign reversal
+roundoff_relative_tolerance: 0.0000000001
+comparisons: same stock/date pairs; common defined dates within each entity; report residual degrees of freedom and constant dates
+uncertainty:
+  block_lengths: [20, 10, 40]
+  repetitions: 3000
+  confidence: 0.95
+interpretation: descriptive risk projection, not causal alpha, a certified PIT size field, or a neutralized portfolio backtest
+final_holdout: never load financial data or scores from 2024-2025 in this diagnostic

@@ -1,0 +1,20 @@
+# Definitions fixed before this factor study; no test-driven sign or window tuning.
+direction_rule: sign of training mean daily RankIC; zero maps to +1
+representatives:
+  ROC5: inverse five-day price ratio; larger values correspond to weaker past returns
+  ROC20: inverse twenty-day price ratio; not the conventional forward momentum return
+  STD20: twenty-day close-price standard deviation divided by current close; not return volatility
+  VMA20: twenty-day average Qlib-adjusted volume divided by current adjusted volume
+  KMID: current close minus open divided by open; intraday return
+custom:
+  ILLIQ20:
+    expression: 'Mean(Abs($close/Ref($close,1)-1)/($amount+1),20)*100000000'
+    hypothesis: daily price movement per cash amount may add liquidity information beyond Alpha158
+    attribution: Amihud-inspired adaptation using CNY amount and a twenty-day window; not a novel factor or exact paper replication
+  GAP5:
+    expression: 'Mean($open/Ref($close,1)-1,5)'
+    hypothesis: recent overnight gaps may add information beyond contemporaneous intraday shape features
+    attribution: simple overnight-gap average; candidate feature, not a claim of novelty
+rolling_missing_rule: Qlib Mean uses min_periods=1 and skips NaN; signal-date eligibility is unchanged
+incremental_information_gate: same-row model comparison with each custom feature added and removed
+neutralization_status: historical vendor industry snapshots and turnover-derived float-cap proxy support descriptive diagnostics only; no certified PIT total-cap or portfolio neutrality claim

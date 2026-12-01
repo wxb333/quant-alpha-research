@@ -1,0 +1,10 @@
+{
+  "dump_bin.py": {
+    "source": "https://raw.githubusercontent.com/microsoft/qlib/v0.9.7/scripts/dump_bin.py",
+    "sha256": "b8f34c57ce1ef4b1772f3909735e66058f21b25bd7ab8a5f16318822401fe53f"
+  },
+  "LICENSE": {
+    "source": "https://raw.githubusercontent.com/microsoft/qlib/v0.9.7/LICENSE",
+    "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+  }
+}

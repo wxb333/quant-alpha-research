@@ -1,0 +1,54 @@
+# Development protocol fixed before evaluating the expanded 60-stock cohort.
+data_config: configs/research.yaml
+scope: historical fixed 60-stock cohort; no claim of full-market or dynamic CSI300 replication
+hypotheses:
+  H1: static model mean daily RankIC is lower in high trailing market volatility than low volatility
+  H2: quarterly three-year rolling training improves mean daily RankIC relative to the frozen static model
+  H3: selecting forty features using training-only gain improves out-of-sample stability relative to all 158
+  null_policy: report unchanged or worse outcomes; do not replace failed hypotheses after inspecting development results
+primary_metric: mean daily RankIC
+secondary_metrics: [mean daily IC, daily ICIR, yearly and quarterly breakdowns, later net-of-cost backtest]
+market_state:
+  benchmark: sh.000300
+  return: daily benchmark close-to-close simple return
+  volatility: twenty-trading-day return standard deviation with ddof=1, shifted one day, annualized by sqrt(252)
+  minimum_observations: 20
+  threshold: median volatility during 2018-2020 training dates only
+  high_rule: volatility strictly above frozen threshold
+  timing: state for signal t uses benchmark data through t-1
+models:
+  static: fit 2018-2020; select stopping round on 2021 validation; freeze through 2022-2023
+  rolling: refit quarterly; preceding six calendar months for validation; three calendar years before validation for training
+  expanding_control: same quarterly prediction/validation blocks; training starts 2018-01-02 and expands
+  fixed_round_control: rolling training with static validation-selected round count and no adaptive early stopping
+  feature_selection: static top forty by training-only LightGBM gain; same-row all-158 reference; never select using test importance
+label_safety:
+  purge: remove signal dates whose t+2 label-price date reaches the next split
+  availability: every training/validation label must be observable before the new prediction block
+  preprocessing: median fill and StandardScaler fitted only on that fold's training rows; identical across compared models
+selection_rules:
+  candidate_custom_features: report ILLIQ20 and GAP5 ablations; neither is assumed beneficial
+  ridge_grid: [0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0]
+  ridge_grid_reason: twelve-stock pilot selected its largest penalty; wider grid fixed before expanded-cohort evaluation
+  features: Alpha158 primary; custom additions remain explicit ablations
+uncertainty:
+  paired_resampling: circular moving blocks over common signal dates
+  primary_block_length: 20
+  sensitivity_block_lengths: [10, 40]
+  repetitions: 3000
+  interval: 0.95
+  multiplicity: exploratory intervals; report all predeclared contrasts and avoid confirmatory significance claims
+failure_analysis:
+  - annual and quarterly reversals of model differences
+  - high versus low volatility performance and coverage
+  - top-twenty feature gain overlap across refits, interpreted as descriptive stability
+  - largest error dates and individual-stock influence, with no post-hoc exclusion
+final_test:
+  interval: ['2024-01-01', '2025-12-31']
+  gate: freeze data protocol, model selection and trading assumptions before one final evaluation
+  prior_exposure: earlier one-stock 2024 source/adjustment audits; no model scores from this interval
+limitations:
+  - vendor snapshot is not a certified historical-vintage database
+  - fixed historical cohort is not the dynamic index portfolio
+  - industry and market-cap risk inputs must be audited before neutrality claims
+  - turnover-derived float-cap proxy is indicative, not an authoritative total-market-cap field

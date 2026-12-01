@@ -1,0 +1,19 @@
+# Fixed before evaluating this comparison; development study only.
+ridge_alphas: [0.1, 1.0, 10.0, 100.0, 1000.0]
+ridge_selection: lowest validation MSE against Qlib normalized labels; ties choose first alpha
+equal_weight_signs: sign of training covariance between standardized features and normalized label; zero maps to +1
+preprocessing: training-label-available rows only; sklearn median imputation then StandardScaler; identical for all models
+feature_sets:
+  alpha158: []
+  plus_illiq: [ILLIQ20]
+  plus_gap: [GAP5]
+  plus_both: [ILLIQ20, GAP5]
+uncertainty:
+  method: paired daily circular moving-block bootstrap
+  block_length: 20
+  repetitions: 3000
+  confidence: 0.95
+  interpretation: exploratory pointwise intervals; block-length assumption and multiple comparisons prevent confirmatory claims
+primary_model_contrast: LightGBM minus Ridge on Alpha158
+custom_contrasts: each addition versus Alpha158 within each model; plus_both versus each single addition
+final_holdout_policy: do not load or score 2024-2025

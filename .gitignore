@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+data/
+results/
+mlruns/
+mlartifacts/
+*.pkl
+*.joblib
+*.log
+local/
+output/pdf/research-report-development*
+output/pdf/research-report.pdf

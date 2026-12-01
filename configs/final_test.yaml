@@ -1,0 +1,74 @@
+# Design fixed after development diagnostics, before final financial data or scores.
+# The final runner must validate its code and write a hash freeze before acquisition.
+status: design_locked_pending_code_validation
+interval: ['2024-01-01', '2025-12-31']
+last_signal_date: '2025-12-29'
+data:
+  provider: baostock
+  network_timeout_seconds: 60  # Login probe succeeded in 30.875s; acquisition only, no model changes.
+  directory: data/final_2018_cohort
+  start: '2017-10-01'
+  end: '2025-12-31'
+  benchmark: sh.000300
+  universe: exact original sixty historical 2018 cohort codes; never resample or require survival
+  source_prefix: retain frozen development raw records; verify all overlapping prices and normalized fields before prediction
+  model_inputs: original Alpha158 only
+  extra_fields: [turn, pctChg, preclose]
+label: 'Ref($close, -2)/Ref($close, -1) - 1'
+models: [equal_weight, ridge, static, top40, rolling, expanding, rolling_fixed_rounds]
+primary_comparison: rolling minus static mean daily RankIC
+secondary_comparisons:
+  - static high minus low volatility; original training-median threshold unchanged
+  - top40 minus static; original forty training-gain features unchanged
+  - expanding minus static
+  - rolling_fixed_rounds minus static
+  - rolling minus expanding
+  - rolling minus rolling_fixed_rounds
+frozen_static_models:
+  reference: development comparison and robustness artifacts captured by concrete path and SHA256 at freeze time
+  training: original 2018-2020 train and 2021 validation; do not refit using final-period results
+  preprocessing: reuse original per-feature training medians, means and scales
+  equal_weight: original training covariance directions
+  ridge: original validation-selected alpha 100000; original coefficients
+  lightgbm: original two-round static model
+  top40: original feature list and fitted model; do not rank features on final data
+quarterly_models:
+  rolling: six calendar months of validation preceded by three calendar years of training
+  expanding: same quarterly prediction and validation blocks; training starts 2018-01-02
+  rolling_fixed_rounds: rolling windows, original two rounds, no adaptive early stopping
+  adaptive_parameters: original seed42 and LightGBM configuration; at most150 rounds, early stopping20
+  historical_final_labels: may enter later folds only after their t+2 prices are observable; no policy selection using final metrics
+  purge: last label-price date strictly before the next segment; no random split
+  preprocessing: fit median fill and StandardScaler on the fold's available training labels only
+evaluation:
+  metrics: [mean daily IC, mean daily RankIC, nonannualized ICIR, annual and quarterly breakdowns]
+  matched_pairs: identical stock/date keys and labels; undefined correlations remain missing
+  common_dates: report each model's coverage and each contrast's common finite dates
+  uncertainty: circular date blocks20/10/40, repetitions3000, confidence0.95, exploratory multiple-comparison caveat
+  market_state: original CSI300 twenty-day lagged return volatility and original 2018-2020 threshold
+  sign_and_hyperparameters: no final-result sign reversal, grid expansion, window change or winner-only reporting
+backtest:
+  protocol: configs/backtest.yaml
+  changes: none to target holdings, dropout, fees, constant-signal handling or volume restrictions
+  industry_snapshot: '2021-12-31'
+  risk_neutralization: diagnostics only; never replace raw strategies after seeing final results
+corporate_event_gate:
+  before_prediction: review all cohort members with source termination, long suspension or exceptional price-band bars
+  evidence: issuer/exchange notices where available; record source dates and treatment, no survivor filtering
+  unresolved_valuation: report Qlib frozen-mark convention plus zero-recovery stress for unresolved terminal positions
+  interpretation: neither convention certifies realized proceeds; unresolved terminal events prevent an executable-performance claim
+  exclusions: never drop a stock because its later outcome or final model signal is unfavorable
+freeze_and_opening:
+  sequence: code validation on development inputs -> protocol/source/parent hash freeze -> final-data audit -> all predictions -> evaluation
+  checkpoint_resume: same frozen hashes only; no method changes after metrics are opened
+  one_decision_round: evaluate all fixed models once; identical deterministic replay is allowed, final-result tuning is not
+  implementation_bug: stop, record invalidation and exposure; never silently rerun and describe a compromised holdout as untouched
+prior_exposure:
+  - one-stock 2024 connectivity and adjustment audits, not final model scores
+  - official trade-calendar date 2024-01-02 used solely as a development execution interval endpoint
+limitations:
+  - retrospective holdout, not a prospective live test
+  - vendor data are not a certified historical database vintage
+  - fixed sixty-stock cohort, not dynamic CSI300 or full-market replication
+  - turnover-derived float-cap proxy and fixed industry snapshot, not certified dynamic risk exposures
+  - daily-close fills, conservative fee proxies and terminal-event scenarios remain research approximations

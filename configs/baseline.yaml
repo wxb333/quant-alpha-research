@@ -1,0 +1,27 @@
+# Small workflow-validation cohort, not a representative research universe.
+seed: 42
+data:
+  provider: baostock
+  pool_date: '2018-01-02'
+  sample_size: 12
+  start: '2017-10-01'
+  end: '2023-12-29'
+  directory: data/smoke_2018_cohort
+segments:
+  train: ['2018-01-02', '2020-12-29']
+  valid: ['2021-01-04', '2021-12-29']
+  test: ['2022-01-04', '2023-12-27']
+# Calendar-aware boundary checks must confirm that t+2 labels stay in each split.
+label: 'Ref($close, -2)/Ref($close, -1) - 1'
+final_holdout: ['2024-01-01', '2025-12-31']
+model:
+  num_threads: 2
+  seed: 42
+  deterministic: true
+  force_col_wise: true
+  learning_rate: 0.05
+  num_leaves: 15
+  max_depth: 5
+  min_data_in_leaf: 50
+  num_boost_round: 150
+  early_stopping_rounds: 20

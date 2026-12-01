@@ -1,0 +1,64 @@
+# Fixed before inspecting strategy returns; development backtests only.
+data_config: configs/research.yaml
+models: [equal_weight, ridge, static, top40, rolling, expanding, rolling_fixed_rounds]
+strategy:
+  class: TopkDropoutStrategy
+  topk: 10
+  n_drop: 2
+  risk_degree: 0.95
+  hold_thresh: 1
+  only_tradable: false
+  forbid_all_trade_at_limit: false
+  method_buy: top
+  method_sell: bottom
+signal:
+  timing: Qlib strategy reads previous trading-day signal; no additional manual shift
+  unavailable_or_constant_day: no orders; keep existing holdings and retain day in NAV
+  equal_score_ties: lower stock code first; deterministic ordinal ranking for execution only
+  label_filter: never filter prediction eligibility using future realized returns
+execution:
+  deal_price: close
+  account_cny: 1000000
+  trade_unit_shares: 100
+  volume_participation: 0.01
+  volume_limit_mode: cum
+  directional_price_limits: audited reference price, tick rounding, date/board/ST rules
+  unclassified_exceptional_bars: block both buy and sell; retain observed close for valuation
+  limits_are_fill_guarantees: false
+  terminal_holdings: mark to last close; report unresolved terminal/suspension positions explicitly
+cost_scenarios:
+  zero:
+    open_cost: 0.0
+    close_cost: 0.0
+    min_cost: 0.0
+  conservative_fees:
+    open_cost: 0.0003
+    close_cost: 0.0013
+    min_cost: 5.0
+  plus_five_bps_each_side:
+    open_cost: 0.0008
+    close_cost: 0.0018
+    min_cost: 5.0
+cost_scope:
+  primary: conservative_fees
+  tax: fixed sell rate proxies pre-cut 2023 fees; overcharges tax component after 2023-08-28; not exact date-varying tax accounting
+  minimum: Qlib minimum applies to combined per-order charges; not a complete broker bill
+  impact_cost: 0.0
+  slippage: five-bps scenario is hypothetical execution friction, not a measured spread or impact estimate
+  caveat: queue priority, closing-auction volume and market impact are not observed in daily bars
+evaluation:
+  annualization: 252
+  net_return: Qlib report return minus cost; independently reconcile to account value
+  annual_return: compound annual growth rate
+  drawdown: geometric NAV including initial cash as the first peak
+  turnover: Qlib total buy-plus-sell notional divided by previous account value
+  benchmark: CSI300 price-index daily returns from frozen separate source; not a total-return benchmark
+  final_day: include last available label-price date; no forced final liquidation
+  no_tuning: report all fixed models and scenarios; do not select topk or n_drop from backtest returns
+risk_audit:
+  industry_snapshot: '2021-12-31'
+  industry_scope: descriptive fixed pre-development classification; not dynamic certified point-in-time sectors
+  size: turnover-derived float-cap proxy; report coverage and limitations, no total-cap claim
+  exposure: holdings by industry, cash and weighted log-size proxy relative to cohort
+  neutralization: diagnostic cross-sectional projection using known industry and signal-day log-size; no portfolio neutrality claim
+final_holdout: do not load or score 2024-2025 until data/model/trading protocol is frozen
