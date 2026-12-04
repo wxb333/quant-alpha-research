@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "smoke": false,
+  "reported_method_scenarios": 36,
+  "unique_backtests": 33,
+  "all_execution_audits_passed": true,
+  "new_backtests": 0,
+  "reused_backtests": 33,
+  "limitations": [
+    "Local-data workflow reproduction, not official table-value reproduction.",
+    "Global 200-share buy lots are a conservative legal subset, not exact board-specific sizing.",
+    "Daily cumulative 50000-share cap is conservative and does not measure closing-auction liquidity.",
+    "One raw share is reserved below the volume cap to prevent Qlib rounding compensation from exceeding it.",
+    "Five bps each side is hypothetical friction charged as cost, not measured price slippage or impact.",
+    "Fixed fees proxy official configuration; no date-varying broker or stamp-tax bill.",
+    "Unclassified reference bars and first five IPO sessions block both trade directions.",
+    "Weekly conservative index membership is not certified daily historical membership.",
+    "Fixed historical industry classification and float-cap proxy are descriptive only.",
+    "Suspended positions retain Qlib last-known marks; unresolved terminal holdings need stress reporting.",
+    "Test model scores have already been viewed; trading settings are not tuned on returns."
+  ],
+  "not_a_claim_of_live_executability": true
+}

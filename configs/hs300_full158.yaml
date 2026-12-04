@@ -1,0 +1,43 @@
+# Official reference: microsoft/qlib v0.9.7, LightGBM Alpha158 workflow.
+# This is a local-data workflow reproduction, not a reproduction of table values.
+official_reference: https://raw.githubusercontent.com/microsoft/qlib/v0.9.7/examples/benchmarks/LightGBM/workflow_config_lightgbm_Alpha158.yaml
+data_directory: data/hs300_zz500_2018_2025
+market: hs300_weekly_conservative
+seed: 42
+selection_protocol:
+  primary_validation_metric: mean_daily_ic
+  k_grid: [20, 40, 60, 80]
+  redundancy_lambda_grid: [0.0, 0.5, 1.0]
+  tie_break: fewer_features_then_smaller_lambda
+  test_interpretation: retrospective_out_of_time_comparison_not_pristine_blind_test
+event_quarantine:
+  # Fixed from the data audit, before running the expanded-universe baseline.
+  before_sessions: 2
+  after_sessions_including_event: 60
+  events:
+    SZ002466: '2020-01-02'
+    SZ000981: '2022-02-28'
+label: Ref($close, -2)/Ref($close, -1) - 1
+segments:
+  train: [2018-01-02, 2020-12-29]
+  valid: [2021-01-04, 2021-12-29]
+  test: [2022-01-04, 2023-12-27]
+# Short dates, entire contemporaneous index universe; never a stock subsample.
+smoke_segments:
+  train: [2018-01-02, 2018-03-28]
+  valid: [2018-04-02, 2018-05-29]
+  test: [2018-06-01, 2018-06-27]
+model:
+  loss: mse
+  colsample_bytree: 0.8879
+  learning_rate: 0.2
+  subsample: 0.8789
+  lambda_l1: 205.6999
+  lambda_l2: 580.9768
+  max_depth: 8
+  num_leaves: 210
+  num_threads: 2
+  early_stopping_rounds: 50
+  num_boost_round: 1000
+  deterministic: true
+  force_col_wise: true

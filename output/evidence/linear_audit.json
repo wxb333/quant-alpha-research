@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "prediction_segments_checked": 24,
+  "linear_validation_configurations": 18,
+  "selected_test_models": 6,
+  "all_63_tree_candidates_checked": true,
+  "checks": [
+    "all input and artifact hashes",
+    "study source hashes",
+    "train-only median/mean/std reconstructed independently",
+    "all train-only equal-weight directions",
+    "validation-only choices",
+    "saved-model inference reconstruction",
+    "raw-label equality",
+    "independent Pearson and Spearman correlations"
+  ],
+  "verifier_sha256": "b2f36af09983c8dc98906b7d9f9fde3275c71006b110f416f69cae0770c575be",
+  "scope": "Internal reproducibility; not external financial data certification"
+}

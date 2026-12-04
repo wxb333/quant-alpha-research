@@ -1,0 +1,21 @@
+# Fixed before fitting any of these three models. Only training start differs.
+baseline_pointer: results/hs300_full158/latest.json
+training_starts:
+  three_years: '2021-01-04'
+  five_years: '2019-01-02'
+  six_years: '2018-01-02'
+segments:
+  train: ['2018-01-02', '2023-12-27']
+  valid: ['2024-01-02', '2024-12-27']
+  test: ['2025-01-02', '2025-12-29']
+reference: three_years
+reuse_baseline: false
+bootstrap_blocks: [10, 20, 40]
+bootstrap_repetitions: 3000
+interpretation: retrospective_fixed_end_length_diagnostic_not_new_blind_test
+limitations:
+  - Fixed Alpha158, model parameters and seed 42; no tuning or feature selection.
+  - One training end and seed; duration also changes market composition and sample size.
+  - Validation MSE controls early stopping independently for each window.
+  - Earlier research has viewed 2025; this is not a new blind holdout.
+  - Predictive diagnostic only; no new backtests or profitability claims.

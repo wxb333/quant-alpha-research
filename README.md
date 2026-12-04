@@ -1,141 +1,194 @@
-# Machine Learning-Based Alpha Factor Research
+# 基于机器学习的量价Alpha因子筛选与组合研究
 
-基于机器学习的 Alpha 因子研究与样本外稳健性分析。使用 A 股日频数据比较线性组合与 LightGBM，研究市场波动状态、训练窗口和交易成本对样本外表现的影响。
+研究问题：**从Alpha158中筛选特征，能否改善LightGBM的未来收益预测及组合表现？**
 
-**核心结果：** 固定历史60股样本的2024–2025年保留评价中，三年滚动减静态模型的日均 RankIC 为0.02254，但预定95%主区间跨0，未确认改善。滚动保守费用累计收益6.38%，低于同期沪深300价格指数36.72%。预测相关性、相对改善与投资价值需要分别检验。
+研究流程：使用Qlib Alpha158量价特征，执行因子筛选，将所选因子输入LightGBM生成预测得分，再进行股票排序、组合构建与交易评价。
 
-- [研究报告（8页PDF）](output/pdf/alpha-research-report.pdf) · [HTML](output/pdf/research-report.html) · [报告输入校验](output/pdf/research-report-inputs.json)
-- [模型评价](output/metrics/final_models.csv) · [配对统计区间](output/metrics/final_contrasts.csv) · [成本回测](output/metrics/final_backtests.csv) · [来源哈希](output/metrics/provenance.json)
+在历史沪深300上交叉比较3／5／6年训练窗口与Full-158、Gain Top-K、RankIC Top-K、Redundancy-Aware Top-K。
+训练历史长度比较作为控制实验，用于检查筛选效果在不同设置下的表现，不据此主张找到普遍最优训练窗口。
+训练期计算筛选统计量，2024年验证IC选择K及惩罚，2025年评价预测及回测。
+2025年曾被前期实验查看，当前属于事后探索，不是新的独立盲测。
 
-## 数据与评价协议
+**2026-12-04补充审查：** 新增18组等权／Ridge配置、验证集统一选方案、季度分解、
+九组差值的同时区间及市场暴露诊断；51项测试、24段线性预测重建检查通过。
+按验证IC在原63组网格中统一选择，得到**3年窗口、Redundancy-40、λ=1**，
+2025年IC为0.00981、模拟扣费累计收益27.19%。6年Gain-40的39.00%是子组结果，不能当作统一选参的结果。
 
-从 BaoStock 返回的2018-01-02历史沪深300成分中，用种子42抽取固定60股；另设12股样本验证流程。保留后来停牌或停止报价的成员，不按今天的存续状态筛选。该群体**不是动态沪深300，也不代表全市场**。
+- **[成果展示首页（离线可筛选）](output/index.html)** · [成果阅读指南](output/README.md) · [当前研究报告（唯一PDF）](output/pdf/research-report.pdf)
+- [复现说明](docs/REPRODUCIBILITY.md) · [历史技术记录](docs/research-history.md)
 
-数据包含日频量价、交易状态、原始成交股数、换手率及单独获取的沪深300价格指数。开发快照90,464条源日线，扩展至2025年的最终快照119,001条。2017年第四季度用于特征预热。
+- [63组筛选配置](output/tables/selector_validation_grid.csv) · [18个模型IC／RankIC](output/tables/model_comparison.csv) · [36项费用场景](output/tables/backtest_comparison.csv)
+- [三档费用收益与夏普](output/tables/risk_adjusted_returns.csv) · [全部费用情景每日净值](output/tables/daily_portfolio_by_fee.csv)
+- [配对差值区间](output/evidence/paired_backtest_intervals.json) · [模型校验](output/evidence/model_audit.json) · [成交账本](output/evidence/ledger_audit.json) · [容量校验](output/evidence/capacity_audit.json)
 
-| 分段 | 信号日期 | 最晚标签用价日 |
+`output/`已整体重建，只包含当前成果：`index.html`、`README.md`、`figures/`、`tables/`、`evidence/`、`pdf/`。
+所有旧输出保留于`local/output-archive/`，不随Git发布；历史实验目录不再混入展示入口。
+
+## 研究设计
+
+| 窗口 | 训练信号区间 | 训练样本数 | 验证信号区间 | 评价信号区间 |
+| --- | --- | ---: | --- | --- |
+| 3年 | 2021-01-04—2023-12-27 | 217,306 | 2024-01-02—2024-12-27 | 2025-01-02—2025-12-29 |
+| 5年 | 2019-01-02—2023-12-27 | 362,894 | 同上 | 同上 |
+| 6年 | 2018-01-02—2023-12-27 | 433,138 | 同上 | 同上 |
+
+标签为`Ref($close,-2)/Ref($close,-1)-1`，即信号日t之后，t+1收盘至t+2收盘的一日收益。
+分段边界预留后续两个交易日；训练采用Qlib默认截面标准化标签，IC评价采用原始收益。
+输出作为股票相对分数，不直接解释为收益率数值；输入保留Alpha158默认表达式。
+
+| 方法 | 训练期选择依据 | 候选配置 |
 | --- | --- | --- |
-| 训练 | 2018-01-02至2020-12-29 | 2020-12-31 |
-| 验证 | 2021-01-04至2021-12-29 | 2021-12-31 |
-| 开发评价 | 2022-01-04至2023-12-27 | 2023-12-29 |
-| 最终保留评价 | 2024-01-02至2025-12-29 | 2025-12-31 |
+| Full-158 | 不筛选 | 158维 |
+| Gain Top-K | 仅训练期固定100轮LightGBM的累计分裂增益 | K＝20／40／60／80 |
+| RankIC Top-K | 单因子逐日截面RankIC的时间均值绝对值 | 同上 |
+| Redundancy-Aware | 单因子质量与已选因子的平均相关性冗余折扣 | 同上，λ＝0.1／0.5／1 |
 
-标签沿用 Qlib 表达式 `Ref(close,-2)/Ref(close,-1)-1`，即信号日之后 `t+1` 收盘至 `t+2` 收盘的一日收益，按交易日历清理分段边界。未知未来收益保留缺失，不填0，也不据此删除推断信号。预处理只在对应训练样本拟合，评价使用原始收益。
+质量为`q_j = abs(mean_t(Spearman_i(x_j, future_return)))`；
+冗余为`R_jk = mean_t(abs(Spearman_i(x_j, x_k)))`。
+贪心选择最大化`q_j * (1 - lambda * mean(R_j,S))`，逐次加入直到选满K个。
+这是相关性去冗余思想的具体应用，不保证全局最优或条件增量信息，不主张算法原创。
+λ＝0等价于RankIC Top-K，最新网格不再重复列出。
 
-原始价与后复权价构造归一化系数：价格乘系数，成交量除系数；保留原始成交股数用于执行约束。停牌和零量记录的模型量价字段保持缺失。供应商历史数据未获认证的 point-in-time 保证，数据修订和样本局限仍需考虑。
+每个不同子集独立训练LightGBM，固定超参数及种子42，按2024年MSE早停；
+再按2024年平均日度Pearson IC选择各方法的K与λ，平分时优先少特征、再优先小λ。
+2025年收益不用于本轮配置选择。输入未额外做行业中性化。
 
-## 方法与对照
+最新63组配置对应53个不同特征子集。上一版有50个子集，补充0.1只新增训练3个模型；
+另9个弱惩罚子集与对应RankIC集合相同；历史增量比较已随旧输出归档。
+63是当前网格数量，不是63次独立新训练；前后两轮累计尝试的配置多于当前网格。
 
-- **基础模型：** 训练期确定方向的等权组合、Ridge、LightGBM，在相同股票、日期、标签与预处理协议下比较。
-- **特征：** 复用 Alpha158；加入非流动性代理 ILLIQ20、隔夜跳空 GAP5，逐个加入、同时加入和移除消融。它们是已有经济思想的改编，不主张因子原创。
-- **H1：** 静态模型在高波动市场的 RankIC 更低。使用滞后一天的沪深300过去20日收益波动率，阈值仅由训练期估计。
-- **H2（主要比较）：** 三年滚动季度训练优于冻结静态模型。增加扩展窗口及固定2轮滚动，区分历史长度、样本更新和早停影响。
-- **H3：** 按训练期树增益选择40特征改善样本外表现，与完整158特征比较。
-- **统计口径：** 每日截面 Pearson IC、Spearman RankIC，先逐日计算再等权平均；常数预测日相关未定义，报告覆盖。差值在共同有效日期配对，循环移动块 Bootstrap 3000次，主块长20日，10/40日作敏感性分析。ICIR 为日 IC 均值除以样本标准差，未年化，不是策略 Sharpe。
+## 特征筛选结果（2025年事后评价）
 
-行业与市值中性化只作信号截面投影诊断，没有作为事后选出的交易策略。行业来自固定历史供应商快照，市值是换手率推导的流通市值代理，不能视为认证动态风险模型，也不能由信号正交推出持仓风险中性。
+IC／RankIC基于241个共同有效信号日。收益为2025-01-03至2025-12-31、242个交易日的
+**模拟扣费累计收益**，非完整自然年口径。同期沪深300价格指数累计收益21.19%，不是全收益指数。
 
-## 结果
+| 窗口 | 方法 | K | λ | 测试IC | 测试RankIC | 净累计收益 | 最大回撤 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3年 | Full-158 | 158 | — | 0.00598 | 0.02283 | 21.24% | -6.18% |
+| 3年 | Gain | 80 | — | 0.00443 | 0.02015 | 14.47% | -5.47% |
+| 3年 | RankIC | 40 | — | 0.00750 | 0.02832 | 26.55% | -5.06% |
+| 3年 | Redundancy | 40 | 1 | 0.00981 | 0.02887 | 27.19% | -5.35% |
+| 5年 | Full-158 | 158 | — | 0.01411 | 0.01479 | 32.37% | -9.37% |
+| 5年 | Gain | 60 | — | 0.01700 | 0.01653 | 27.86% | -9.65% |
+| 5年 | RankIC | 80 | — | 0.00690 | 0.01090 | 36.34% | -10.90% |
+| 5年 | Redundancy | 60 | 1 | 0.00752 | 0.01019 | 30.59% | -9.89% |
+| 6年 | Full-158 | 158 | — | 0.01674 | 0.01853 | 31.14% | -10.42% |
+| 6年 | Gain | 40 | — | 0.02240 | 0.02436 | 39.00% | -9.04% |
+| 6年 | RankIC | 40 | — | 0.01333 | 0.01490 | 36.87% | -10.06% |
+| 6年 | Redundancy | 40 | 0.1 | 0.01333 | 0.01490 | 36.87% | -10.06% |
 
-以下为2024–2025年冻结保留评价。各模型28,359行预测、28,337个有限标签配对；22行未知标签保留推断。均值按模型各自有效日期计算，不能直接替代共同日期比较。
+![验证选中方案与窗口子组的净值和回撤](output/figures/nav_drawdown.png)
 
-| 模型 | 日均IC | 日均RankIC | 有效日 | 常数日 |
-| --- | ---: | ---: | ---: | ---: |
-| 等权组合 | -0.025187 | -0.015381 | 483 | 0 |
-| Ridge | -0.005288 | -0.003602 | 483 | 0 |
-| 静态LightGBM | -0.020697 | -0.012488 | 482 | 1 |
-| 静态40特征 | -0.020697 | -0.012488 | 482 | 1 |
-| 三年滚动 | -0.003583 | 0.009703 | 483 | 0 |
-| 扩展窗口 | 0.017250 | 0.023991 | 483 | 0 |
-| 固定2轮滚动 | -0.015915 | -0.000171 | 470 | 13 |
+完整的窗口对照、模型IC／RankIC、季度热图、同时区间、费用及风险图见[展示首页](output/index.html)，
+各图均提供PNG和SVG版本。
 
-主要比较使用482个共同有效日，滚动减静态日均 RankIC 为 **0.022542**，20日块95%区间 **[-0.001323, 0.047180]**，未确认H2。10日块区间[-0.003885, 0.048881]、40日块区间[0.003082, 0.042497]，不事后更换主口径；未确认优越也不等于证明等效。
+筛选方法没有跨窗口的稳定赢家。6年Gain-40相对Full的IC差为0.00566，20日分块Bootstrap
+95%区间[-0.00079, 0.01171]；相对财富年化6.25%，区间[-7.74%, 23.89%]，均跨0。
+相对财富年化不是两项年化收益率的百分点差。使用3000次循环块重采样，另报告10／40日敏感性，未校正多重比较。
+较高点估计不构成稳定增量或风险调整后Alpha的证据。
 
-扩展减静态差值0.036842，20日块区间[0.017424, 0.057329]，属于次要对照的逐项区间，未校正多重比较。H1未获支持；40与158特征预测相同，H3无增量。滚动自身 RankIC 从2024年0.025219降至2025年-0.005877，整体正均值掩盖跨年退化。
+### 简单模型与选择偏差补充
 
-开发期2022–2023年静态、滚动、扩展窗口自身 RankIC 为-0.022970、-0.005458、0.010331，覆盖日期不同。滚动减静态配对差值0.017454的探索性区间[0.003833, 0.031752]不能替代最终检验；新增特征没有显示稳定增量。完整开发结果与中性化诊断见报告。
+新实验沿用上述股票、标签、训练／验证／评价日期，对等权组合与Ridge补足同股票池对照。
+线性模型只在训练集拟合中位数填补和标准化；树模型仍使用原生缺失值处理，因此这是
+同信息集下的完整建模流程比较，不是只改变回归器的消融。等权方向由训练期单因子平均RankIC决定。
+Ridge最小化`mean((y-Xβ-b)^2) + λ||β||²`，λ在0.0001／0.001／0.01／0.1／1中按2024年IC选择。
+三个窗口均选λ=1，处于网格边界；未利用2025年表现继续扩大网格。
 
-### 交易成本与风险
+| 训练窗口 | Full LightGBM IC／RankIC | Ridge IC／RankIC | 等权 IC／RankIC |
+| --- | --- | --- | --- |
+| 3年 | 0.00598／0.02283 | 0.00311／0.02610 | -0.00299／0.02419 |
+| 5年 | 0.01411／0.01479 | 0.01683／0.02173 | -0.00250／0.02305 |
+| 6年 | 0.01674／0.01853 | 0.01622／0.02211 | -0.00266／0.02311 |
 
-复用 Qlib TopkDropoutStrategy：目标10股、`n_drop=2`、初始100万元、下一交易日收盘执行、100原始股整手、1%日成交量约束。目标参数不保证每天恰好10股或换出2股。保守费用买入0.03%、卖出0.13%、最低5元；固定卖费在2023年印花税调整后偏保守，不是逐日准确税费或完整券商账单。
+同窗口Full相对Ridge的配对IC和RankIC主区间均跨0，不能确认非线性增量。
+九组“筛选减同窗口Full”的IC差值同时95%区间（20日块）也全部跨0；
+6年Gain的IC差区间为[-0.00277, 0.01409]。该校正只覆盖当前九组IC比较；RankIC另成一个比较族，
+不覆盖过去研究尝试，也不将已查看的2025年恢复为盲测。
+6年Gain季度IC为0.03121／0.04364／-0.01113／0.02991，揭示全年正均值下的阶段失效。
+详见[当前结果](output/README.md)与[模型对比图](output/figures/model_comparison.png)。线性模型只做预测对照，没有线性交易模拟。
 
-开发与最终区间各7组模型×3费用情景，共42组回测。下表为最终执行区间2024-01-03至2025-12-31的484日**累计净收益**，不是年化收益。
+6年冗余方案与RankIC集合相同，36项方法／费用结果对应33个不同模拟。
+补充0.1未改变选中信号，最新结果复用原模拟并重新校验，不是新增36次交易模拟。
 
-| 模型 | 零费用 | 保守费用 | 每边再加5bp | 保守费用最大回撤 |
-| --- | ---: | ---: | ---: | ---: |
-| 等权组合 | -10.45% | -23.25% | -29.86% | -31.01% |
-| Ridge | -4.10% | -16.87% | -23.88% | -27.32% |
-| 静态LightGBM | 8.07% | -5.88% | -13.25% | -31.85% |
-| 静态40特征 | 8.07% | -5.88% | -13.25% | -31.85% |
-| 三年滚动 | 23.92% | 6.38% | -3.38% | -26.46% |
-| 扩展窗口 | 17.56% | 1.33% | -7.41% | -25.44% |
-| 固定2轮滚动 | -2.30% | -14.37% | -21.04% | -29.31% |
+## 数据与执行假设
 
-同期沪深300**价格指数**累计收益36.72%，所有保守费用策略均落后。最大单行业权重约52.29%–79.98%，平均每日买卖合计换手约34.35%–39.05%。未控制 Beta、行业、市值与股息口径，不能将指数差额或正 RankIC 直接解释为独立 Alpha。
+BaoStock量价数据覆盖2017-10-09至2025-12-31，2017年用于预热。
+已准备历史沪深300与中证500成员并集1377只股票、2,515,411条日线、836份周度名单；
+**当前研究只用历史沪深300**。名单在查询日之后首个交易日起启用，不是认证的官方逐日成分。
+供应商复权及历史修订不具备经认证的时点数据库保证，原始响应与质量例外保留核查记录。
 
-中国重工实际最后交易日2025-08-12，后续17条停牌记录延续至2025-09-04；保留样本、模型量价缺失。全部21组最终策略均在最后交易日前退出，未跨合并事件持仓；这不能验证通用换股结算。依据为[公司公告](https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-08-09/601989_20250809_7OO5.pdf)及[交易所终止上市公告](https://www.sse.com.cn/disclosure/announcement/listing/stock/c/c_20250829_10790128.shtml)。
+Qlib TopkDropout目标50股、换出参数5、初始1亿元、下一交易日收盘执行。
+单股每日成交不超过原始成交量1%和5万股，预留1股缓冲；统一200股买入单位。
+处理停牌、常规涨跌停及IPO特殊参考日；保守近似不等于完整板块规则或真实竞价撮合。
 
-## 本地复现
+| 场景 | 买入 | 卖出 | 每笔最低费用 |
+| --- | ---: | ---: | ---: |
+| 零费用 | 0 | 0 | 0 |
+| 主费用代理 | 0.05% | 0.15% | 5元 |
+| 每边额外5bps | 0.10% | 0.20% | 5元 |
 
-验证环境：Windows x64、CPython 3.9.7、pyqlib 0.9.7、LightGBM 4.6.0，CPU运行。`requirements.txt` 固定核心版本，`requirements-lock.txt` 为完整环境锁。Python 3.9 已结束维护，迁移解释器应在新环境重新验收。依赖文件的早期状态注释是搭建阶段记录，实际进度以运行产物为准。
+费用为固定代理，未逐日还原券商与税费账单；额外5bps是假设摩擦，不是实测滑点或市场冲击。
+各方案平均现金约22%—47%，实际并非恒定95%仓位，现金及持仓差异仍需归因。
+行业使用固定2021年底分类代理，行业与市值暴露仅作诊断，不是动态风险模型或组合中性化约束。
+期末按模拟账面估值，不强制清仓；当前结果未发现期末未解决报价持仓。
+内部核查证明计算和账本一致，不证明数据完美或真实成交。
 
-在项目根目录用 PowerShell 执行。安装只影响新虚拟环境，数据获取需要网络，写入 `data/`，实验输出到 `results/`。先运行12股流程：
+## 代码入口与复用范围
+
+| 模块 | 入口 |
+| --- | --- |
+| 数据接入与验收 | [prepare_expanded_data.py](src/prepare_expanded_data.py)、[verify_expanded_data.py](src/verify_expanded_data.py) |
+| Alpha158与基线 | [hs300_features.py](src/hs300_features.py)、[hs300_baseline.py](src/hs300_baseline.py)、[hs300_history_length.py](src/hs300_history_length.py) |
+| 特征选择与交叉实验 | [feature_selection.py](src/feature_selection.py)、[hs300_window_selection.py](src/hs300_window_selection.py) |
+| 执行与回测 | [hs300_execution.py](src/hs300_execution.py)、[hs300_backtest.py](src/hs300_backtest.py)、[hs300_window_backtest.py](src/hs300_window_backtest.py) |
+| 独立校验 | [verify_hs300_window_selection.py](docs/verify_hs300_window_selection.py)、[verify_hs300_backtest.py](docs/verify_hs300_backtest.py) |
+| 简单模型与稳健性补充 | [hs300_review.py](src/hs300_review.py)、[verify_hs300_review.py](docs/verify_hs300_review.py) |
+
+Qlib提供Alpha158、数据接口、LGBModel、TopkDropout与回测账户；LightGBM提供树模型训练。
+本项目完成数据适配与审计、筛选实现、窗口控制实验、统计比较、执行约束适配和账本复核。
+不克隆完整Qlib、不修改包内部源码；仅复用附来源哈希及许可证的[官方转换脚本](third_party/qlib/provenance.json)。
+
+## 本地运行与复核
+
+已验证环境：Windows x64、Python 3.9.7、pyqlib 0.9.7、LightGBM 4.6.0，CPU运行。
+[requirements.txt](requirements.txt)固定直接依赖，[requirements-lock.txt](requirements-lock.txt)保存完整环境。
+以下使用项目已有独立`.venv`，不安装依赖或下载数据：
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
-.\.venv\Scripts\python.exe check_environment.py
-.\.venv\Scripts\python.exe check_data_source.py
-.\.venv\Scripts\python.exe check_adjustment.py
-.\.venv\Scripts\python.exe -m src.prepare_data
-.\.venv\Scripts\python.exe -m src.check_features
-.\.venv\Scripts\python.exe -m src.train
-.\.venv\Scripts\python.exe -m src.analyze_factors
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe docs/build_presentation.py --publish --pdf
+.\.venv\Scripts\python.exe docs/verify_published_results.py
 ```
 
-60股研究依次执行：
+展示生成器只读取`configs/presentation.yaml`固定的已核验实验，导出当前表格、八组PNG／SVG图、
+离线筛选首页及六页PDF。新成果校验通过后，先把整个旧`output/`移至本地归档、核对哈希，再发布。
+不重训或重新模拟。无本地行情时，可用标准库运行`python docs/verify_published_results.py`检查发布数据与文件哈希。
+重新做研究的入口为：
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.prepare_data --config configs/research.yaml
-.\.venv\Scripts\python.exe -m src.check_features --config configs/research.yaml
-.\.venv\Scripts\python.exe -m src.compare_models --config configs/research.yaml --research-protocol configs/robustness.yaml
-.\.venv\Scripts\python.exe -m src.robustness
-.\.venv\Scripts\python.exe -m src.audit_trading --config configs/research.yaml
-.\.venv\Scripts\python.exe -m src.backtest
-.\.venv\Scripts\python.exe -m src.neutralize
+.\.venv\Scripts\python.exe -m src.hs300_window_selection
+.\.venv\Scripts\python.exe -m src.hs300_window_backtest
+.\.venv\Scripts\python.exe -m src.hs300_review
 ```
 
-`prepare_data` 拒绝覆盖完整旧快照；已有数据时跳过该命令。获取失败应检查日志并按支持的断点方式恢复，不替换冻结数据。新下载的供应商响应可能修订，不能承诺与历史快照逐位一致。快照、模型和完整运行目录不随仓库分发。
+配置见[hs300_window_selection.yaml](configs/hs300_window_selection.yaml)。`history_run`为已校验的Full参考模型目录；
+`reuse_study`为上一版实验，用于校验后复用。首次复现需先准备数据、运行Full基线与窗口实验并更新实际路径；
+不复用旧实验时移除`reuse_study`。执行审计还需已核验的2026年交易日历与来源校验作为模拟器边界，
+路径见[执行入口](src/hs300_window_backtest.py)，不加载2026年价格。
+大文件未入库，上述增量命令不是新环境一键复现；采集及基线流程见[历史技术记录](docs/research-history.md)。
+历史研究脚本可能产生旧格式导出；完成研究和审计后，更新展示配置中的运行路径，再用展示生成器统一发布。
 
-最终入口 `python -m src.final_test`：先 `validate` 开发输入、提交代码，再 `freeze`；对生成的同一 `--run` 目录依次 `prepare`、事件审阅、`predict`、`evaluate`、`backtest`，用 `status` 查看状态。`prepare` 生成企业行为审阅模板，必须核对当次数据及发行人／交易所公告后填写；缺少有效审阅时程序拒绝预测，不能直接复制历史通过结论。
+`data/`、`.venv/`、`results/`、`mlruns/`由Git忽略；`output/`只保留汇总指标、图表和报告，不发布金融原始数据。
 
-季度更新只用当时已实现的标签，不允许根据最终分数修改方案。最终区间已打开，重复运行是复现，不是新的独立验证。数据适配与网络超时两次修订均在最终预测及指标打开前留档失效、开发重验证并重新冻结，未改股票池、模型及统计假设。
+## 当前成果与历史归档
 
-### 验证范围
+| 版本 | 内容 | 定位 |
+| --- | --- | --- |
+| [展示成果](output/README.md) | 当前研究的汇总、八组图与唯一PDF | 唯一公开成果入口 |
+| `results/hs300_window_selection/20261203T143819146617Z` | 3／5／6年 × 四方法，λ＝0.1／0.5／1 | 当前树模型证据来源，本地保留 |
+| `results/hs300_review/20261204T050711422338Z` | 等权／Ridge、季度与同时区间 | 当前补充证据来源，本地保留 |
+| `local/output-archive/` | 所有重建前的旧输出完整快照 | 包含旧网格、旧窗口、旧指标与旧图 |
+| `local/pdf-archive-20261204/` | 前期60股PDF、草稿与旧报告源文件 | 更早报告归档，不随Git发布 |
 
-25项协议测试覆盖时间边界、学习／推断标签过滤、常数预测、配对统计、市场状态可得性、交易限制及中性化。已完成：
-
-- 31项开发预测比较最大差约3.58e-13；原始 Alpha158 特征一致。
-- 最终24个季度模型的48个训练／验证分段独立重建样本数及标签边界。
-- 独立重算3381个最终逐日相关，最大差约9.99e-16。
-- 独立进程恢复4个静态及24个季度模型，预测最大差0。
-- 从成交和价格重建最终21组484日账本，账户最大误差约1.05e-9元。
-- 独立进程重放一个484日回测，账户最大差约4.66e-10元。
-
-这些结果证明计算与记录一致性，不证明数据完美、实际成交或经济收益精度。报告输入清单记录历史文件哈希；汇总副本及冻结源码哈希见 `output/metrics/provenance.json`。原始本地研究历史保留在本地，公开提交从整理后的研究版本开始。
-
-## 结构与复用范围
-
-```text
-configs/           数据、模型、统计及交易协议
-src/               数据接入、训练、评价与研究模块
-tests/             关键协议测试
-docs/              报告生成器
-output/            报告及汇总派生指标
-third_party/qlib/  官方转换脚本、许可证及来源哈希
-```
-
-Qlib 提供 Alpha158、DatasetH、LGBModel、TopkDropoutStrategy 和回测账户；LightGBM、Scikit-learn 提供模型与预处理。本项目增加来源适配与审计、统一比较、窗口与特征消融、统计区间、执行记录复核和分析，没有复制完整 Qlib 仓库或修改包内部源码。
-
-`third_party/qlib/dump_bin.py` 原样来自 [Qlib v0.9.7](https://github.com/microsoft/qlib/tree/v0.9.7)，附原 MIT 许可证与 SHA256。接入使用 [BaoStock SDK](https://pypi.org/project/baostock/0.9.4/)，仅用于个人研究；SDK许可不等于行情再分发许可，不上传原始行情。日线撮合不包含真实排队、收盘竞价容量或市场冲击。本研究不构成投资建议。
+[历史说明全文](docs/research-history.md)保留旧配置、修复记录及结果；不破坏性删除旧代码和实验，避免失去证据链。

@@ -2,7 +2,7 @@
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
-data/
+/data/
 results/
 mlruns/
 mlartifacts/
@@ -10,5 +10,14 @@ mlartifacts/
 *.joblib
 *.log
 local/
+tmp/
 output/pdf/research-report-development*
-output/pdf/research-report.pdf
+
+# Local personal documents; never publish career or interview material.
+/RESUME.md
+/INTERVIEW.md
+/简历*
+/提示词*
+/.env
+/.env.*
+!/.env.example

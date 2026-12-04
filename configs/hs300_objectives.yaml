@@ -1,0 +1,13 @@
+# No new factors, models, K, lambda, execution rules or fees are introduced.
+selection_pointer: results/hs300_selection/latest.json
+primary_cost_scenario: official_fee_proxy
+objectives: [ic, net_return]
+return_selection_metric: validation_net_cagr
+ties: fewer_features_then_smaller_lambda
+pareto: maximize_validation_mean_ic_and_validation_net_cagr
+validation: '2021'
+test: '2022-2023'
+bootstrap_blocks: [10, 20, 40]
+bootstrap_repetitions: 3000
+bootstrap_confidence: 0.95
+interpretation: exploratory_post_baseline_test_exposure_not_new_blind_test

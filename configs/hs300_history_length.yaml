@@ -1,0 +1,15 @@
+# Freeze this diagnostic before fitting: only the training start changes.
+baseline_pointer: results/hs300_full158/latest.json
+training_starts:
+  one_year: '2020-01-02'
+  two_years: '2019-01-02'
+  three_years: '2018-01-02'
+reference: three_years
+bootstrap_blocks: [10, 20, 40]
+bootstrap_repetitions: 3000
+interpretation: retrospective_diagnostic_not_new_holdout_or_length_selection
+limitations:
+  - One end date and one seed; duration and historical market composition change together.
+  - Available features start in 2018; this cannot establish whether five or seven years improve results.
+  - Official hyperparameters remain fixed; no claim that they are optimal for any window.
+  - Predictive diagnostic only; no new backtests or profitability claims.

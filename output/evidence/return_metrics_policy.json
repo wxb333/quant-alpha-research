@@ -1,0 +1,11 @@
+{
+  "annualization_days": 252,
+  "risk_free_daily_return": 0,
+  "sample_standard_deviation_ddof": 1,
+  "sharpe_formula": "sqrt(252) * mean(net_return) / sample_std(net_return)",
+  "return_definition": "Daily portfolio return after scenario costs; cash earns zero.",
+  "start": "2025-01-03",
+  "end": "2025-12-31",
+  "days": 242,
+  "scope": "Derived from saved simulations; no new fitting or trading replay."
+}

@@ -1,0 +1,11 @@
+history_run: results/hs300_history_length/20261203T085223857405Z
+selector_config: configs/hs300_selection.yaml
+backtest_config: configs/hs300_backtest.yaml
+k_grid: [20, 40, 60, 80]
+penalties: [0.1, 0.5, 1.0]
+reuse_study: results/hs300_window_selection/20261203T100628240541Z
+selection_metric: validation_mean_daily_ic
+tie_break: fewer_features_then_smaller_penalty
+bootstrap_blocks: [10, 20, 40]
+bootstrap_repetitions: 3000
+scope: followup_weak_penalty_exploration_after_viewing_2025_not_new_blind_holdout

@@ -1,6 +1,6 @@
 # Verified on CPython 3.9.7 / Windows x64: pip check, Qlib imports,
 # and native LightGBM CPU training on synthetic data.
-# Alpha158 market-data workflow has not yet been run.
+# Audited Alpha158 selection and Qlib backtests have run; see README for scope.
 pyqlib==0.9.7
 lightgbm==4.6.0
 numpy==1.26.4
@@ -11,5 +11,5 @@ matplotlib==3.9.4
 mlflow==2.22.2
 # SQLAlchemy dependency: use the available CPython 3.9 Windows wheel.
 greenlet==3.2.4
-# Data-source SDK; import verified, live data connection not yet tested.
+# Data-source SDK used by the audited daily-data acquisition workflow.
 baostock==0.9.4

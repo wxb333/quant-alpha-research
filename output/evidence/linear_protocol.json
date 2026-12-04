@@ -1,0 +1,43 @@
+{
+  "settings": {
+    "study": "results/hs300_window_selection/20261203T143819146617Z",
+    "ridge_lambdas": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0
+    ],
+    "windows": [
+      "three_years",
+      "five_years",
+      "six_years"
+    ],
+    "seed": 42,
+    "bootstrap_blocks": [
+      10,
+      20,
+      40
+    ],
+    "bootstrap_repetitions": 3000,
+    "scope": "retrospective_controls_and_selection_audit_not_new_holdout"
+  },
+  "created_utc": "2026-12-04 05:07:11.425815+00:00",
+  "code_sha256": {
+    "src/hs300_review.py": "e4c28c34be68407381b04fed47f3f526d767829b87a59c12a20585916f1d6922",
+    "src/evaluate.py": "b015aab6c57a8bc7eb82153049ce9f6dd6e5e1d6a0dda9f48678da12868f8f14",
+    "src/hs300_baseline.py": "b6ffe470602ec06ece935eb337e58d679217ed8934ae536c2d17b69d913f01de",
+    "src/compare_models.py": "0cdf6b1605ee08134dd99bde0ca855e3ef8b1c8c8eb4a1829d23237b0537019b"
+  },
+  "versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.5.2",
+    "pyqlib": "0.9.7"
+  },
+  "preprocessing": "train-only median imputation, train-only StandardScaler, no clipping",
+  "ridge_objective": "mean squared normalized-label loss + lambda * squared L2 norm",
+  "equal_weight": "train mean daily factor RankIC sign times standardized feature / 158",
+  "selection": "highest 2024 mean daily IC; exact ties by stable candidate ID",
+  "test_status": "previously viewed 2025; retrospective follow-up only"
+}

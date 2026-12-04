@@ -2,3 +2,10 @@
 *.pdf binary
 *.png binary
 *.parquet binary
+# Evidence and audited sources are pinned by byte hashes; preserve their bytes.
+output/** -text
+*.py -text
+*.yaml -text
+docs/presentation.html -text
+* whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+output/** -whitespace

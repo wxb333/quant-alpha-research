@@ -1,0 +1,47 @@
+# Frozen before opening any strategy returns in the expanded-universe study.
+selection_pointer: results/hs300_selection/latest.json
+strategy:
+  topk: 50
+  n_drop: 5
+  risk_degree: 0.95
+  hold_thresh: 1
+  only_tradable: false
+  forbid_all_trade_at_limit: false
+  method_buy: top
+  method_sell: bottom
+execution:
+  deal_price: close
+  account_cny: 100000000
+  trade_unit_shares: 200
+  volume_participation: 0.01
+  volume_limit_mode: cum
+  daily_raw_share_cap: 50000
+  rounding_buffer_raw_shares: 1
+cost_scenarios:
+  zero:
+    open_cost: 0.0
+    close_cost: 0.0
+    min_cost: 0.0
+  official_fee_proxy:
+    open_cost: 0.0005
+    close_cost: 0.0015
+    min_cost: 5.0
+  plus_five_bps_each_side:
+    open_cost: 0.0010
+    close_cost: 0.0020
+    min_cost: 5.0
+primary_cost_scenario: official_fee_proxy
+industry_source: data/hs300_zz500_2018_2025/metadata/industry_2021-12-31.csv
+industry_cutoff: '2021-12-31'
+limitations:
+  - Local-data workflow reproduction, not official table-value reproduction.
+  - Global 200-share buy lots are a conservative legal subset, not exact board-specific sizing.
+  - Daily cumulative 50000-share cap is conservative and does not measure closing-auction liquidity.
+  - One raw share is reserved below the volume cap to prevent Qlib rounding compensation from exceeding it.
+  - Five bps each side is hypothetical friction charged as cost, not measured price slippage or impact.
+  - Fixed fees proxy official configuration; no date-varying broker or stamp-tax bill.
+  - Unclassified reference bars and first five IPO sessions block both trade directions.
+  - Weekly conservative index membership is not certified daily historical membership.
+  - Fixed historical industry classification and float-cap proxy are descriptive only.
+  - Suspended positions retain Qlib last-known marks; unresolved terminal holdings need stress reporting.
+  - Test model scores have already been viewed; trading settings are not tuned on returns.

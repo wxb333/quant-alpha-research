@@ -1,0 +1,4 @@
+# Pin verified runs. Rebuilding the presentation never retrains models.
+selection_study: results/hs300_window_selection/20261203T143819146617Z
+review_run: results/hs300_review/20261204T050711422338Z
+scope: retrospective_2025_evaluation_not_new_blind_test

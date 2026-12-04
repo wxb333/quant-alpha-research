@@ -272,7 +272,8 @@ python -m src.neutralize</pre>
     for i, (title, body) in enumerate(pages, 1):
         content += f'<section class="page" aria-label="{html.escape(title)}">{body}<footer><span>{report_state}</span><span>{i:02d} / 08</span></footer></section>'
     content += '</body></html>'
-    destination = ROOT / 'output/pdf'
+    # Legacy 60-stock reports must not overwrite the current public report.
+    destination = ROOT / 'local/legacy-reports'
     destination.mkdir(parents=True, exist_ok=True)
     name = 'research-report' if final_run else 'research-report-development'
     target = destination / f'{name}.html'

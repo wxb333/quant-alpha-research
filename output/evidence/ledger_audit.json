@@ -1,0 +1,331 @@
+{
+  "passed": true,
+  "checked_scenarios": 36,
+  "checks": [
+    {
+      "path": "five_years_full158\\official_fee_proxy",
+      "days": 242,
+      "cash_max_absolute_cny_error": 3.725290298461914e-08,
+      "account_max_absolute_cny_error": 7.450580596923828e-08,
+      "adjusted_shares_max_absolute_error": 9.313225746154785e-10,
+      "passed": true,
+      "liquidation_dust_cny": -9.992209527246586e-10
+    },
+    {
+      "path": "five_years_full158\\plus_five_bps_each_side",
+      "days": 242,
+      "cash_max_absolute_cny_error": 6.705522537231445e-08,
+      "account_max_absolute_cny_error": 1.1920928955078125e-07,
+      "adjusted_shares_max_absolute_error": 9.313225746154785e-10,
+      "passed": true,
+      "liquidation_dust_cny": 1.819286557991004e-09
+    },
+    {
+      "path": "five_years_full158\\zero",
+      "days": 242,
+      "cash_max_absolute_cny_error": 3.725290298461914e-08,
+      "account_max_absolute_cny_error": 8.940696716308594e-08,
+      "adjusted_shares_max_absolute_error": 9.313225746154785e-10,
+      "passed": true,
+      "liquidation_dust_cny": -4.6453791406001615e-09
+    },
+    {
+      "path": "five_years_gain\\official_fee_proxy",
+      "days": 242,
+      "cash_max_absolute_cny_error": 2.9802322387695312e-08,
+      "account_max_absolute_cny_error": 8.940696716308594e-08,
+      "adjusted_shares_max_absolute_error": 4.729372449219227e-10,
+      "passed": true,
+      "liquidation_dust_cny": 2.6547750695904777e-09
+    },
+    {
+      "path": "five_years_gain\\plus_five_bps_each_side",
+      "days": 242,
+      "cash_max_absolute_cny_error": 4.470348358154297e-08,
+      "account_max_absolute_cny_error": 8.940696716308594e-08,
+      "adjusted_shares_max_absolute_error": 9.313225746154785e-10,
+      "passed": true,
+      "liquidation_dust_cny": -1.614918529089203e-09
+    },
+    {
+      "path": "five_years_gain\\zero",
+      "days": 242,
+      "cash_max_absolute_cny_error": 4.0978193283081055e-08,
+      "account_max_absolute_cny_error": 8.940696716308594e-08,
+      "adjusted_shares_max_absolute_error": 9.313225746154785e-10,
+      "passed": true,
+      "liquidation_dust_cny": 3.7132004724682935e-09
+    },
+    {
+      "path": "five_years_rankic\\official_fee_proxy",
+      "days": 242,
+      "cash_max_absolute_cny_error": 7.450580596923828e-08,
+      "account_max_absolute_cny_error": 1.1920928955078125e-07,
+      "adjusted_shares_max_absolute_error": 9.313225746154785e-10,
+      "passed": true,
+      "liquidation_dust_cny": -9.151678287394995e-09
+    },
+    {
+      "path": "five_years_rankic\\plus_five_bps_each_side",
+      "days": 242,
+      "cash_max_absolute_cny_error": 5.960464477539063e-08,
+      "account_max_absolute_cny_error": 8.940696716308594e-08,
+      "adjusted_shares_max_absolute_error": 9.313225746154785e-10,
+      "passed": true,
+      "liquidation_dust_cny": -9.949894533967498e-09
+    },
+    {
+      "path": "five_years_rankic\\zero",
+      "days": 242,
+      "cash_max_absolute_cny_error": 2.9802322387695312e-08,
+      "account_max_absolute_cny_error": 7.450580596923828e-08,
+      "adjusted_shares_max_absolute_error": 9.313225746154785e-10,
+      "passed": true,
+      "liquidation_dust_cny": -1.4341483352259656e-08
+    },
+    {
+      "path": "five_years_redundancy\\official_fee_proxy",
+      "days": 242,
+      "cash_max_absolute_cny_error": 5.960464477539063e-08,
+      "account_max_absolute_cny_error": 1.1920928955078125e-07,
+      "adjusted_shares_max_absolute_error": 9.313225746154785e-10,
+      "passed": true,
+      "liquidation_dust_cny": -5.951181208745625e-09
+    },
+    {
+      "path": "five_years_redundancy\\plus_five_bps_each_side",
+      "days": 242,
+      "cash_max_absolute_cny_error": 2.60770320892334e-08,
+      "account_max_absolute_cny_error": 1.043081283569336e-07,
+      "adjusted_shares_max_absolute_error": 4.656612873077393e-10,
+      "passed": true,
+      "liquidation_dust_cny": -7.260718080373194e-10
+    },
+    {
+      "path": "five_years_redundancy\\zero",
+      "days": 242,
+      "cash_max_absolute_cny_error": 1.4901161193847656e-08,
+      "account_max_absolute_cny_error": 7.450580596923828e-08,
+      "adjusted_shares_max_absolute_error": 9.313225746154785e-10,
+      "passed": true,
+      "liquidation_dust_cny": -2.023143258283143e-09
+    },
+    {
+      "path": "six_years_full158\\official_fee_proxy",
+      "days": 242,
+      "cash_max_absolute_cny_error": 2.9802322387695312e-08,
+      "account_max_absolute_cny_error": 7.450580596923828e-08,
+      "adjusted_shares_max_absolute_error": 9.313225746154785e-10,
+      "passed": true,
+      "liquidation_dust_cny": 2.5980653177871266e-09
+    },
+    {
+      "path": "six_years_full158\\plus_five_bps_each_side",
+      "days": 242,
+      "cash_max_absolute_cny_error": 3.725290298461914e-08,
+      "account_max_absolute_cny_error": 7.450580596923828e-08,
+      "adjusted_shares_max_absolute_error": 9.313225746154785e-10,
+      "passed": true,
+      "liquidation_dust_cny": 1.1435579560115786e-09
+    },
+    {
+      "path": "six_years_full158\\zero",
+      "days": 242,
+      "cash_max_absolute_cny_error": 3.725290298461914e-08,
+      "account_max_absolute_cny_error": 8.940696716308594e-08,
+      "adjusted_shares_max_absolute_error": 9.313225746154785e-10,
+      "passed": true,
+      "liquidation_dust_cny": 1.1254911196816389e-08
+    },
+    {
+      "path": "six_years_gain\\official_fee_proxy",
+      "days": 242,
+      "cash_max_absolute_cny_error": 4.842877388000488e-08,
+      "account_max_absolute_cny_error": 1.043081283569336e-07,
+      "adjusted_shares_max_absolute_error": 1.862645149230957e-09,
+      "passed": true,
+      "liquidation_dust_cny": -4.4640092241188955e-10
+    },
+    {
+      "path": "six_years_gain\\plus_five_bps_each_side",
+      "days": 242,
+      "cash_max_absolute_cny_error": 3.725290298461914e-08,
+      "account_max_absolute_cny_error": 1.043081283569336e-07,
+      "adjusted_shares_max_absolute_error": 1.862645149230957e-09,
+      "passed": true,
+      "liquidation_dust_cny": -1.984052149244138e-09
+    },
+    {
+      "path": "six_years_gain\\zero",
+      "days": 242,
+      "cash_max_absolute_cny_error": 1.1175870895385742e-08,
+      "account_max_absolute_cny_error": 7.450580596923828e-08,
+      "adjusted_shares_max_absolute_error": 1.862645149230957e-09,
+      "passed": true,
+      "liquidation_dust_cny": 4.068397544960793e-09
+    },
+    {
+      "path": "six_years_rankic\\official_fee_proxy",
+      "days": 242,
+      "cash_max_absolute_cny_error": 3.725290298461914e-08,
+      "account_max_absolute_cny_error": 1.1920928955078125e-07,
+      "adjusted_shares_max_absolute_error": 1.3969838619232178e-09,
+      "passed": true,
+      "liquidation_dust_cny": 3.5582146626919955e-09
+    },
+    {
+      "path": "six_years_rankic\\plus_five_bps_each_side",
+      "days": 242,
+      "cash_max_absolute_cny_error": 5.960464477539063e-08,
+      "account_max_absolute_cny_error": 1.043081283569336e-07,
+      "adjusted_shares_max_absolute_error": 1.3969838619232178e-09,
+      "passed": true,
+      "liquidation_dust_cny": 6.996293290041124e-09
+    },
+    {
+      "path": "six_years_rankic\\zero",
+      "days": 242,
+      "cash_max_absolute_cny_error": 1.862645149230957e-08,
+      "account_max_absolute_cny_error": 8.940696716308594e-08,
+      "adjusted_shares_max_absolute_error": 1.3969838619232178e-09,
+      "passed": true,
+      "liquidation_dust_cny": 4.621460376386978e-09
+    },
+    {
+      "path": "six_years_redundancy\\official_fee_proxy",
+      "days": 242,
+      "cash_max_absolute_cny_error": 3.725290298461914e-08,
+      "account_max_absolute_cny_error": 1.1920928955078125e-07,
+      "adjusted_shares_max_absolute_error": 1.3969838619232178e-09,
+      "passed": true,
+      "liquidation_dust_cny": 3.5582146626919955e-09
+    },
+    {
+      "path": "six_years_redundancy\\plus_five_bps_each_side",
+      "days": 242,
+      "cash_max_absolute_cny_error": 5.960464477539063e-08,
+      "account_max_absolute_cny_error": 1.043081283569336e-07,
+      "adjusted_shares_max_absolute_error": 1.3969838619232178e-09,
+      "passed": true,
+      "liquidation_dust_cny": 6.996293290041124e-09
+    },
+    {
+      "path": "six_years_redundancy\\zero",
+      "days": 242,
+      "cash_max_absolute_cny_error": 1.862645149230957e-08,
+      "account_max_absolute_cny_error": 8.940696716308594e-08,
+      "adjusted_shares_max_absolute_error": 1.3969838619232178e-09,
+      "passed": true,
+      "liquidation_dust_cny": 4.621460376386978e-09
+    },
+    {
+      "path": "three_years_full158\\official_fee_proxy",
+      "days": 242,
+      "cash_max_absolute_cny_error": 4.470348358154297e-08,
+      "account_max_absolute_cny_error": 8.940696716308594e-08,
+      "adjusted_shares_max_absolute_error": 9.313225746154785e-10,
+      "passed": true,
+      "liquidation_dust_cny": 3.5238429231879163e-10
+    },
+    {
+      "path": "three_years_full158\\plus_five_bps_each_side",
+      "days": 242,
+      "cash_max_absolute_cny_error": 5.21540641784668e-08,
+      "account_max_absolute_cny_error": 1.043081283569336e-07,
+      "adjusted_shares_max_absolute_error": 9.313225746154785e-10,
+      "passed": true,
+      "liquidation_dust_cny": -4.132476579248728e-09
+    },
+    {
+      "path": "three_years_full158\\zero",
+      "days": 242,
+      "cash_max_absolute_cny_error": 4.470348358154297e-08,
+      "account_max_absolute_cny_error": 7.450580596923828e-08,
+      "adjusted_shares_max_absolute_error": 9.313225746154785e-10,
+      "passed": true,
+      "liquidation_dust_cny": -1.5464278025440967e-09
+    },
+    {
+      "path": "three_years_gain\\official_fee_proxy",
+      "days": 242,
+      "cash_max_absolute_cny_error": 4.0978193283081055e-08,
+      "account_max_absolute_cny_error": 7.450580596923828e-08,
+      "adjusted_shares_max_absolute_error": 9.313225746154785e-10,
+      "passed": true,
+      "liquidation_dust_cny": -7.683352979239236e-09
+    },
+    {
+      "path": "three_years_gain\\plus_five_bps_each_side",
+      "days": 242,
+      "cash_max_absolute_cny_error": 2.2351741790771484e-08,
+      "account_max_absolute_cny_error": 5.960464477539063e-08,
+      "adjusted_shares_max_absolute_error": 9.313225746154785e-10,
+      "passed": true,
+      "liquidation_dust_cny": -1.0061110414629273e-08
+    },
+    {
+      "path": "three_years_gain\\zero",
+      "days": 242,
+      "cash_max_absolute_cny_error": 4.842877388000488e-08,
+      "account_max_absolute_cny_error": 8.940696716308594e-08,
+      "adjusted_shares_max_absolute_error": 9.313225746154785e-10,
+      "passed": true,
+      "liquidation_dust_cny": -1.0228407701763989e-08
+    },
+    {
+      "path": "three_years_rankic\\official_fee_proxy",
+      "days": 242,
+      "cash_max_absolute_cny_error": 4.470348358154297e-08,
+      "account_max_absolute_cny_error": 7.450580596923828e-08,
+      "adjusted_shares_max_absolute_error": 4.656612873077393e-10,
+      "passed": true,
+      "liquidation_dust_cny": -4.589761180384504e-09
+    },
+    {
+      "path": "three_years_rankic\\plus_five_bps_each_side",
+      "days": 242,
+      "cash_max_absolute_cny_error": 5.960464477539063e-08,
+      "account_max_absolute_cny_error": 1.043081283569336e-07,
+      "adjusted_shares_max_absolute_error": 4.656612873077393e-10,
+      "passed": true,
+      "liquidation_dust_cny": -1.5181966221298677e-09
+    },
+    {
+      "path": "three_years_rankic\\zero",
+      "days": 242,
+      "cash_max_absolute_cny_error": 3.725290298461914e-08,
+      "account_max_absolute_cny_error": 7.450580596923828e-08,
+      "adjusted_shares_max_absolute_error": 4.656612873077393e-10,
+      "passed": true,
+      "liquidation_dust_cny": 1.8229357097183225e-10
+    },
+    {
+      "path": "three_years_redundancy\\official_fee_proxy",
+      "days": 242,
+      "cash_max_absolute_cny_error": 4.470348358154297e-08,
+      "account_max_absolute_cny_error": 7.450580596923828e-08,
+      "adjusted_shares_max_absolute_error": 4.656612873077393e-10,
+      "passed": true,
+      "liquidation_dust_cny": -1.9300539411040013e-10
+    },
+    {
+      "path": "three_years_redundancy\\plus_five_bps_each_side",
+      "days": 242,
+      "cash_max_absolute_cny_error": 8.195638656616211e-08,
+      "account_max_absolute_cny_error": 1.043081283569336e-07,
+      "adjusted_shares_max_absolute_error": 9.313225746154785e-10,
+      "passed": true,
+      "liquidation_dust_cny": -6.836228143790833e-09
+    },
+    {
+      "path": "three_years_redundancy\\zero",
+      "days": 242,
+      "cash_max_absolute_cny_error": 6.705522537231445e-08,
+      "account_max_absolute_cny_error": 8.940696716308594e-08,
+      "adjusted_shares_max_absolute_error": 4.656612873077393e-10,
+      "passed": true,
+      "liquidation_dust_cny": 3.821588985043235e-09
+    }
+  ],
+  "scope": "Internal adjusted-price simulation accounting; not corporate-action cash settlement certification"
+}

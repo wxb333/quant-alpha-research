@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "pages": 6,
+  "pdf_sha256": "54f9c9e2c0ebdf5a5860ef9a942e756fb32f06dfaa967d3effd06489cc5477c8",
+  "checks": [
+    "six A4 pages",
+    "page footers",
+    "valid extracted text",
+    "all pages rendered"
+  ],
+  "visual_review": "六页联系表、封面、交易结果页与末页已检查：中文、图表、表格及页脚清晰，无裁切或重叠"
+}

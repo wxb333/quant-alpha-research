@@ -1,0 +1,45 @@
+{
+  "tree_only": {
+    "method": "redundancy",
+    "k": 40,
+    "penalty": 1.0,
+    "artifact": "three_years/redundancy_k40_l1",
+    "best_iteration": 16,
+    "window": "three_years",
+    "validation_ic": 0.0416598309129553,
+    "validation_rank_ic": 0.0576063555058916,
+    "test_ic": 0.0098090353894226,
+    "test_rank_ic": 0.028869889655412,
+    "id": "three_years/redundancy",
+    "family": "tree"
+  },
+  "linear_only": {
+    "id": "six_years/ridge_l1",
+    "window": "six_years",
+    "method": "ridge",
+    "lambda": 1.0,
+    "train_rows": 433138,
+    "validation_ic": 0.027762363628262787,
+    "validation_rank_ic": 0.038169808542559316,
+    "test_ic": 0.016221277470331967,
+    "test_rank_ic": 0.022111163614206553,
+    "family": "linear_control"
+  },
+  "combined": {
+    "method": "redundancy",
+    "k": 40.0,
+    "penalty": 1.0,
+    "artifact": "three_years/redundancy_k40_l1",
+    "best_iteration": 16.0,
+    "window": "three_years",
+    "validation_ic": 0.0416598309129553,
+    "validation_rank_ic": 0.0576063555058916,
+    "test_ic": 0.0098090353894226,
+    "test_rank_ic": 0.028869889655412,
+    "id": "three_years/redundancy",
+    "family": "tree",
+    "lambda": null,
+    "train_rows": null
+  },
+  "note": "Rules specified in retrospective follow-up; no new blind test."
+}

@@ -1,0 +1,8 @@
+# Retrospective follow-up. Do not describe 2025 as an untouched test set.
+study: results/hs300_window_selection/20261203T143819146617Z
+ridge_lambdas: [0.0001, 0.001, 0.01, 0.1, 1.0]
+windows: [three_years, five_years, six_years]
+seed: 42
+bootstrap_blocks: [10, 20, 40]
+bootstrap_repetitions: 3000
+scope: retrospective_controls_and_selection_audit_not_new_holdout

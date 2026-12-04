@@ -1,0 +1,18 @@
+# Freeze before computing rankings or candidate validation scores.
+baseline_config: configs/hs300_full158.yaml
+gain_pilot_rounds: 100
+minimum_cross_section_pairs: 20
+minimum_factor_day_coverage: 0.8
+relevance: absolute_time_mean_daily_spearman_factor_vs_raw_return
+redundancy: time_mean_absolute_daily_pairwise_spearman
+greedy_score: relevance_times_one_minus_lambda_times_mean_selected_redundancy
+undefined_redundancy: 1.0
+feature_ties: ascending_feature_name
+model_feature_order: original_alpha158_order
+validation_selection: inherited_mean_daily_ic_then_fewer_features_then_smaller_lambda
+candidate_test_scores: do_not_compute_until_method_winners_are_frozen
+bootstrap:
+  block_lengths: [10, 20, 40]
+  repetitions: 3000
+  confidence: 0.95
+scope: retrospective_out_of_time_research_not_global_subset_optimality

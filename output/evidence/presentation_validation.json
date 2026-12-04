@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "display_language": "简体中文",
+  "figure_groups": 8,
+  "figure_formats": [
+    "PNG",
+    "SVG"
+  ],
+  "filter_logic": {
+    "passed": true,
+    "combinations_checked": 48,
+    "trade_rows_checked": 288,
+    "columns": 8,
+    "method": "JavaScript模块与模拟页面元素验证"
+  },
+  "headless_browser_render": "本地Edge已成功渲染首页并检查截图",
+  "real_browser_interaction": "未执行自动点击；筛选逻辑由独立模块验证",
+  "visual_review": "首页及六页PDF排版已检查",
+  "risk_metrics": "36档费用情景的日度净值、回撤及夏普由标准库独立复核",
+  "research_rerun": false
+}

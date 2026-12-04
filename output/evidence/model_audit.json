@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "selected_checks": [
+    {
+      "window": "three_years",
+      "method": "full158",
+      "k": 158,
+      "penalty": 0.0
+    },
+    {
+      "window": "three_years",
+      "method": "gain",
+      "k": 80,
+      "penalty": 0.0
+    },
+    {
+      "window": "three_years",
+      "method": "rankic",
+      "k": 40,
+      "penalty": 0.0
+    },
+    {
+      "window": "three_years",
+      "method": "redundancy",
+      "k": 40,
+      "penalty": 1.0
+    },
+    {
+      "window": "five_years",
+      "method": "full158",
+      "k": 158,
+      "penalty": 0.0
+    },
+    {
+      "window": "five_years",
+      "method": "gain",
+      "k": 60,
+      "penalty": 0.0
+    },
+    {
+      "window": "five_years",
+      "method": "rankic",
+      "k": 80,
+      "penalty": 0.0
+    },
+    {
+      "window": "five_years",
+      "method": "redundancy",
+      "k": 60,
+      "penalty": 1.0
+    },
+    {
+      "window": "six_years",
+      "method": "full158",
+      "k": 158,
+      "penalty": 0.0
+    },
+    {
+      "window": "six_years",
+      "method": "gain",
+      "k": 40,
+      "penalty": 0.0
+    },
+    {
+      "window": "six_years",
+      "method": "rankic",
+      "k": 40,
+      "penalty": 0.0
+    },
+    {
+      "window": "six_years",
+      "method": "redundancy",
+      "k": 40,
+      "penalty": 0.1
+    }
+  ],
+  "candidate_configurations": 63,
+  "unique_subsets_including_reused_full": 53,
+  "checks": [
+    "train-only dates",
+    "rankings reconstructed",
+    "pilot gain recovered",
+    "validation-only choices",
+    "common learning samples",
+    "early stopping",
+    "model recovery",
+    "common evaluation keys and labels",
+    "independent IC/RankIC"
+  ]
+}

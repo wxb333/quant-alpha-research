@@ -1,0 +1,18 @@
+# New acquisition only; original frozen experiments remain unchanged.
+directory: data/hs300_zz500_2018_2025
+start: '2017-10-01'
+universe_start: '2018-01-01'
+end: '2025-12-31'
+snapshot_frequency: W-MON
+membership_policy: last observed weekly snapshot, effective strictly after query date
+indices: {hs300: 300, zz500: 500}
+benchmarks: [sh.000300, sh.000905]
+# Raw response fields; backward response only needs date/code/close/adjustflag.
+fields: date,code,open,high,low,close,volume,amount,adjustflag,tradestatus,isST,turn,pctChg,preclose
+timeout_seconds: 60
+limitations:
+  - Weekly vendor snapshots are not official daily effective constituent histories.
+  - Snapshot union is only a download list, never the daily research universe.
+  - Raw and backward-adjusted prices share one vendor; no certified point-in-time claim.
+  - Industry history, corporate action settlement and board-specific execution rules require separate audits.
+  - Expanded 2024-2025 results cannot be described as an untouched final holdout.
